@@ -326,12 +326,12 @@ class SoundCloudApi {
       playlists: toArray(selection.playlists).map(this.transformPlaylistPayload)
     };
   }
-  tracklistToPlaylist(data,id){
+  tracklistToPlaylist(data,id, title){
     return {
       id,
       track_count: data.length,
       user: { username: '' },
-      title: 'Related Tracks',
+      title: title || 'Related Tracks',
       tracks: data
     };
   }
